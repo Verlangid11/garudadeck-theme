@@ -66,7 +66,7 @@ Atau pilih menu nomor 4. Rollback mengembalikan snapshot lama berisi kode plus d
 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) update
 ```
 
-Atau pilih menu nomor 7. Tarik versi terbaru tanpa hapus data server.
+Atau pilih menu nomor 7. Tarik versi terbaru tema plus backend hardening tanpa hapus data server.
 
 ## 7. Install ulang, data tetap aman
 

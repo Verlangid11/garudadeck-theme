@@ -33,7 +33,7 @@ Language menu first / Menu bahasa dulu:
 - `[1]` Indonesia (default)
 - `[2]` English
 
-Action menu / Menu aksi: `0` language / bahasa, `1` install, `2` check / cek, `3` backup, `4` rollback, `6` uninstall full reverse to stock / lepas total ke default, `7` update without wiping server data / update tanpa hapus data server, `8` full reinstall but `.env` and server database stay safe / install ulang penuh tapi `.env` dan database server tetap aman, `5` exit / keluar. Rollback restores old snapshot code plus database / mengembalikan snapshot lama kode plus database. Uninstall reverse of install, back to stock Pterodactyl default / kebalikan install, kembali ke Pterodactyl default.
+Action menu / Menu aksi: `0` language / bahasa, `1` install, `2` check / cek, `3` backup, `4` rollback, `6` uninstall full reverse to stock / lepas total ke default, `7` update theme and hardening backend without wiping server data / update tema dan backend hardening tanpa hapus data server, `8` full reinstall but `.env` and server database stay safe / install ulang penuh tapi `.env` dan database server tetap aman, `5` exit / keluar. Rollback restores old snapshot code plus database / mengembalikan snapshot lama kode plus database. Uninstall reverse of install, back to stock Pterodactyl default / kebalikan install, kembali ke Pterodactyl default.
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) en install
@@ -46,7 +46,7 @@ GD_XFS_SIZE=100G bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11
 
 ## Anti leak / Anti bocor
 
-Install and reinstall now run node hardening automatically. There is no extra menu.
+Install, reinstall, and update now run node hardening automatically. There is no extra menu. Update refreshes the theme and the hardening backend, without wiping server data.
 
 - Light / ringan: exact Wings overhead, `cpu_burst` off, sane installer limits, swap if missing.
 - Heavy / berat: XFS project quota per server, `xfs-store` bind mount, and quota sync every minute.
@@ -56,7 +56,7 @@ Install and reinstall now run node hardening automatically. There is no extra me
 - Opt out / matikan: `GARUDADECK_HARDEN=0`.
 - Log: `tail -f /var/log/pterodactyl/quota-sync.log`.
 
-ID: Install dan reinstall sekarang menjalankan hardening node otomatis, tanpa menu tambahan. Ringan: limit Wings pas, `cpu_burst` mati, swap. Berat: XFS project quota per server plus sync tiap menit. Cerdas: deteksi XFS langsung, `xfs-store` aktif, install baru, atau volume lama. Hanya server mati yang dimigrasi otomatis. Config Wings dan fstab dibackup. Kalau server jalan, restart Wings ditunda. Kalau disk kurang, obat berat dilewati dan obat ringan tetap aktif. Ukuran XFS default 70% sisa disk, minimal 10 GB, cadangan 2 GB. Bisa diatur lewat `GD_XFS_SIZE`. Matikan dengan `GARUDADECK_HARDEN=0`.
+ID: Install, reinstall, dan update sekarang menjalankan hardening node otomatis, tanpa menu tambahan. Update memperbarui tema dan backend hardening, tanpa hapus data server. Ringan: limit Wings pas, `cpu_burst` mati, swap. Berat: XFS project quota per server plus sync tiap menit. Cerdas: deteksi XFS langsung, `xfs-store` aktif, install baru, atau volume lama. Hanya server mati yang dimigrasi otomatis. Config Wings dan fstab dibackup. Kalau server jalan, restart Wings ditunda. Kalau disk kurang, obat berat dilewati dan obat ringan tetap aktif. Ukuran XFS default 70% sisa disk, minimal 10 GB, cadangan 2 GB. Bisa diatur lewat `GD_XFS_SIZE`. Matikan dengan `GARUDADECK_HARDEN=0`.
 
 ## Structure / Struktur
 

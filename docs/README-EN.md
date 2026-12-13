@@ -95,7 +95,7 @@ QUIET=1 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudade
 4. Install full Garuda Deck 1.15.2 panel, no manual build.
 5. Set Garuda Deck name, title, description, photo, website icons, migrate, clear cache, fix permissions.
 6. Final verify: Garuda Deck name, photo, website icons, title, description, login watermark, client watermark, admin watermark.
-7. Automatic hardening: exact Wings limits, swap, XFS project quota per server, quota sync every minute. Fresh install mounts XFS directly. Old volumes migrate only stopped servers. If servers are running, the Wings restart is postponed. If disk is too small, heavy is skipped and light stays active.
+7. Automatic hardening: exact Wings limits, swap, XFS project quota per server, quota sync every minute. Fresh install mounts XFS directly. Old volumes migrate only stopped servers. If servers are running, the Wings restart is postponed. If disk is too small, heavy is skipped and light stays active. Update also refreshes the theme plus hardening backend, without wiping server data.
 
 ## What is kept
 

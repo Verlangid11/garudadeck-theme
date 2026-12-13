@@ -66,7 +66,7 @@ Or choose menu number 4. Rollback restores old code plus database snapshot.
 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) update
 ```
 
-Or choose menu number 7. Pull latest without wiping server data.
+Or choose menu number 7. Pull the latest theme plus hardening backend without wiping server data.
 
 ## 7. Reinstall, data stays safe
 

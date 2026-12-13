@@ -93,7 +93,7 @@ QUIET=1 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudade
 4. Pasang panel Garuda Deck 1.15.2 penuh, tanpa build manual.
 5. Terapkan nama, judul, deskripsi, foto, dan ikon website Garuda Deck, migrasi, bersihkan cache, perbaiki hak akses.
 6. Verifikasi akhir: nama, foto, ikon website, judul, deskripsi Garuda Deck, watermark login, watermark client, watermark admin.
-7. Hardening otomatis: limit Wings pas, swap, XFS project quota per server, sync kuota tiap menit. Install baru langsung XFS. Volume lama hanya server mati yang dimigrasi. Kalau server jalan, restart Wings ditunda. Kalau disk kurang, obat berat dilewati dan obat ringan tetap aktif.
+7. Hardening otomatis: limit Wings pas, swap, XFS project quota per server, sync kuota tiap menit. Install baru langsung XFS. Volume lama hanya server mati yang dimigrasi. Kalau server jalan, restart Wings ditunda. Kalau disk kurang, obat berat dilewati dan obat ringan tetap aktif. Update juga memperbarui tema plus backend hardening, tanpa hapus data server.
 
 ## Yang dipertahankan
 
