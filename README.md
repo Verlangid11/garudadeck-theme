@@ -40,7 +40,23 @@ bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme
 GARUDADECK_LANG=id bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
 PANEL_DIR=/var/www/panel bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh)
 QUIET=1 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh)
+GARUDADECK_HARDEN=0 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
+GD_XFS_SIZE=100G bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
 ```
+
+## Anti leak / Anti bocor
+
+Install and reinstall now run node hardening automatically. There is no extra menu.
+
+- Light / ringan: exact Wings overhead, `cpu_burst` off, sane installer limits, swap if missing.
+- Heavy / berat: XFS project quota per server, `xfs-store` bind mount, and quota sync every minute.
+- Smart / cerdas: detects direct XFS, active `xfs-store`, fresh install, or old volumes. Fresh install mounts XFS at `volumes`. Old volumes get `xfs-store` and only stopped servers migrate automatically.
+- Safe / aman: Wings config and fstab are backed up. If servers are running, the Wings restart is postponed. If disk is too small, heavy is skipped and light stays active.
+- Size / ukuran: XFS image defaults to 70% of free disk, minimum 10 GB, with 2 GB headroom. Existing data plus 2 GB must fit, otherwise heavy is skipped. Override with `GD_XFS_SIZE`.
+- Opt out / matikan: `GARUDADECK_HARDEN=0`.
+- Log: `tail -f /var/log/pterodactyl/quota-sync.log`.
+
+ID: Install dan reinstall sekarang menjalankan hardening node otomatis, tanpa menu tambahan. Ringan: limit Wings pas, `cpu_burst` mati, swap. Berat: XFS project quota per server plus sync tiap menit. Cerdas: deteksi XFS langsung, `xfs-store` aktif, install baru, atau volume lama. Hanya server mati yang dimigrasi otomatis. Config Wings dan fstab dibackup. Kalau server jalan, restart Wings ditunda. Kalau disk kurang, obat berat dilewati dan obat ringan tetap aktif. Ukuran XFS default 70% sisa disk, minimal 10 GB, cadangan 2 GB. Bisa diatur lewat `GD_XFS_SIZE`. Matikan dengan `GARUDADECK_HARDEN=0`.
 
 ## Structure / Struktur
 
@@ -77,9 +93,9 @@ Full sets: [preview/panel/ 17 shots: login, dashboard, account, api, ssh, activi
 
 ## Requirements / Syarat
 
-EN: Ubuntu 20.04, 22.04, 24.04 or Debian 11, 12 by default. Smart mode warns but continues on other Linux when panel and PHP pass. PHP 8.2 or 8.3, panel 1.11 to 1.15, root or sudo, 300 MB disk. No Node or yarn on target.
+EN: Ubuntu 20.04, 22.04, 24.04 or Debian 11, 12 by default. Smart mode warns but continues on other Linux when panel and PHP pass. PHP 8.2 or 8.3, panel 1.11 to 1.15, root or sudo, 300 MB disk for the theme. Hardening needs about 12 GB free for a 10 GB XFS image plus 2 GB headroom, more when old servers exist. Extra tools are installed automatically. No Node or yarn on target.
 
-ID: Default Ubuntu 20.04, 22.04, 24.04 atau Debian 11, 12. Mode cerdas memberi peringatan tapi lanjut di Linux lain selama panel dan PHP lolos. PHP 8.2 atau 8.3, panel 1.11 sampai 1.15, root atau sudo, disk 300 MB. Node dan yarn tidak dibutuhkan.
+ID: Default Ubuntu 20.04, 22.04, 24.04 atau Debian 11, 12. Mode cerdas memberi peringatan tapi lanjut di Linux lain selama panel dan PHP lolos. PHP 8.2 atau 8.3, panel 1.11 sampai 1.15, root atau sudo, disk 300 MB untuk tema. Hardening butuh sekitar 12 GB bebas untuk image XFS 10 GB plus cadangan 2 GB, lebih besar bila ada server lama. Alat tambahan dipasang otomatis. Node dan yarn tidak dibutuhkan.
 
 ## License / Lisensi
 

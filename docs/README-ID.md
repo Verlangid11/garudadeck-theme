@@ -67,6 +67,18 @@ GARUDADECK_LANG=id bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid
 GARUDADECK_LANG=en bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
 ```
 
+Matikan hardening otomatis:
+
+```bash
+GARUDADECK_HARDEN=0 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
+```
+
+Atur ukuran image XFS:
+
+```bash
+GD_XFS_SIZE=100G bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
+```
+
 Mode hemat info:
 
 ```bash
@@ -81,6 +93,7 @@ QUIET=1 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudade
 4. Pasang panel Garuda Deck 1.15.2 penuh, tanpa build manual.
 5. Terapkan nama, judul, deskripsi, foto, dan ikon website Garuda Deck, migrasi, bersihkan cache, perbaiki hak akses.
 6. Verifikasi akhir: nama, foto, ikon website, judul, deskripsi Garuda Deck, watermark login, watermark client, watermark admin.
+7. Hardening otomatis: limit Wings pas, swap, XFS project quota per server, sync kuota tiap menit. Install baru langsung XFS. Volume lama hanya server mati yang dimigrasi. Kalau server jalan, restart Wings ditunda. Kalau disk kurang, obat berat dilewati dan obat ringan tetap aktif.
 
 ## Yang dipertahankan
 
@@ -90,7 +103,7 @@ QUIET=1 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudade
 
 ## Preview
 
-Screenshot realtime dari VPS tujuan setelah 6 tahap lolos:
+Screenshot realtime dari VPS tujuan setelah 7 tahap lolos:
 
 ![login](../preview/panel/01-login.png)
 ![dashboard](../preview/panel/02-dashboard.png)
@@ -123,19 +136,20 @@ Screenshot realtime dari VPS tujuan setelah 6 tahap lolos:
 ![settings](../preview/server/settings.png)
 ![activity](../preview/server/activity.png)
 
-Panduan lain di [docs/](../docs/): [INSTALL-ID.md](INSTALL-ID.md), [INSTALL-EN.md](INSTALL-EN.md), [COMPATIBILITY.md](COMPATIBILITY.md), [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+Panduan lain di [docs/](.): [INSTALL-ID.md](INSTALL-ID.md), [INSTALL-EN.md](INSTALL-EN.md), [COMPATIBILITY.md](COMPATIBILITY.md), [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ## Syarat
 
 - Default Ubuntu 20.04, 22.04, 24.04 atau Debian 11, 12. Mode cerdas memberi peringatan tapi lanjut di Linux lain selama panel dan PHP lolos.
 - PHP 8.2 atau 8.3 dengan `pdo_mysql`.
 - Panel 1.11 sampai 1.15.
-- Root atau sudo, ruang disk minimal 300 MB.
+- Root atau sudo, ruang disk minimal 300 MB untuk tema.
+- Hardening butuh sekitar 12 GB bebas untuk image XFS 10 GB plus cadangan 2 GB, lebih besar bila ada server lama. Alat tambahan dipasang otomatis.
 - Node dan yarn tidak dibutuhkan di VPS tujuan.
 
 ## Backup, rollback, dan uninstall
 
-Backup tersimpan otomatis sebelum install. Rollback manual lewat menu nomor 4. Matikan rollback otomatis dengan `AUTO_ROLLBACK=0`. Rollback mengembalikan snapshot backup lama berisi kode plus database. Uninstall lewat menu nomor 6 adalah kebalikan realtime dari install: hapus semua build Garuda Deck, pasang file vanilla Pterodactyl 1.15.2 resmi, buang tabel dan migrasi Garuda, tanpa foto Garuda, tanpa watermark, tanpa pengumuman, tanpa custom domain, data server dan user tetap aman, dan selalu buat backup pengaman dulu.
+Backup tersimpan otomatis sebelum install. Rollback manual lewat menu nomor 4. Matikan rollback otomatis dengan `AUTO_ROLLBACK=0`. Rollback mengembalikan snapshot backup lama berisi kode plus database. Uninstall lewat menu nomor 6 adalah kebalikan realtime dari install: hapus semua build Garuda Deck, pasang file vanilla Pterodactyl 1.15.2 resmi, buang tabel dan migrasi Garuda, tanpa foto Garuda, tanpa watermark, tanpa pengumuman, tanpa custom domain, data server dan user tetap aman, dan selalu buat backup pengaman dulu. Backup hardening tersimpan di `/root/pterodactyl-hardening-backups`. Matikan hardening otomatis dengan `GARUDADECK_HARDEN=0` sebelum install atau reinstall.
 
 ## Brand
 

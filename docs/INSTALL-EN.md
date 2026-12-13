@@ -35,6 +35,19 @@ Force English without menu:
 GARUDADECK_LANG=en bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
 ```
 
+### Automatic hardening
+
+Install and reinstall now run node hardening automatically, with no extra menu.
+
+- Light: exact Wings limits, `cpu_burst` off, swap if missing.
+- Heavy: XFS project quota per server, `xfs-store`, quota sync every minute.
+- Smart: direct XFS, active `xfs-store`, fresh install, or old volumes. Only stopped servers migrate automatically.
+- If servers are running, the Wings restart is postponed. If disk is too small, heavy is skipped and light stays active.
+- XFS image defaults to 70% of free disk, minimum 10 GB, with 2 GB headroom. Set `GD_XFS_SIZE` to override.
+- Opt out with `GARUDADECK_HARDEN=0`.
+
+Check the log: `tail -f /var/log/pterodactyl/quota-sync.log`.
+
 ## 4. Open panel
 
 Refresh browser. Photo login with Garuda Deck image, name **Garuda Deck**, watermark **Garuda Deck by verlangid from Indonesia**.
@@ -75,4 +88,5 @@ Or choose menu number 6. Uninstall is the realtime reverse of install: delete al
 
 - `.env`, storage, and target database are kept, except panel name set to Garuda Deck.
 - Backup stored safely, rollback available.
+- Hardening backup is at `/root/pterodactyl-hardening-backups`.
 - No token needed, package comes from public GHCR.

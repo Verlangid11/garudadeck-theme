@@ -75,3 +75,57 @@ ID: rollback mengembalikan snapshot lama kode plus database. Update tarik versi 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) uninstall
 ```
+
+## Hardening berat dilewati / Heavy hardening skipped
+
+EN: heavy hardening is skipped when free disk is below about 12 GB, or when old server data plus 2 GB does not fit. Light hardening still runs. Free some disk, or reinstall with `GD_XFS_SIZE` after checking capacity. Running servers are never migrated by force.
+
+ID: hardening berat dilewati bila sisa disk di bawah sekitar 12 GB, atau data server lama plus 2 GB tidak muat. Hardening ringan tetap jalan. Kosongkan disk, atau install ulang dengan `GD_XFS_SIZE` setelah cek kapasitas. Server yang jalan tidak pernah dimigrasi paksa.
+
+## Wings restart ditunda / Wings restart postponed
+
+EN: the Wings config was written but the restart was postponed because servers are running. Restart when safe:
+
+```bash
+systemctl restart wings
+```
+
+ID: config Wings sudah ditulis tapi restart ditunda karena ada server jalan. Restart saat aman:
+
+```bash
+systemctl restart wings
+```
+
+## Server lama belum masuk kuota / Old servers not in quota yet
+
+EN: only stopped servers migrate automatically. Stop the server, wait up to one minute for cron, then check the log:
+
+```bash
+tail -f /var/log/pterodactyl/quota-sync.log
+```
+
+ID: hanya server mati yang dimigrasi otomatis. Stop server, tunggu cron sampai satu menit, lalu cek log:
+
+```bash
+tail -f /var/log/pterodactyl/quota-sync.log
+```
+
+## Matikan hardening / Disable hardening
+
+EN: run install or reinstall with `GARUDADECK_HARDEN=0`. This prevents future hardening, it does not undo existing mounts.
+
+ID: jalankan install atau reinstall dengan `GARUDADECK_HARDEN=0`. Ini mencegah hardening berikutnya, bukan melepas mount yang sudah ada.
+
+## Ukuran XFS / XFS size
+
+EN: default is 70% of free disk, minimum 10 GB, with 2 GB headroom. Override before install:
+
+```bash
+GD_XFS_SIZE=100G bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
+```
+
+ID: default 70% sisa disk, minimal 10 GB, cadangan 2 GB. Atur sebelum install:
+
+```bash
+GD_XFS_SIZE=100G bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
+```

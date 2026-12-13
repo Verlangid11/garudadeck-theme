@@ -35,6 +35,19 @@ Paksa Indonesia tanpa menu:
 GARUDADECK_LANG=id bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
 ```
 
+### Hardening otomatis
+
+Install dan reinstall langsung menjalankan hardening node, tanpa menu tambahan.
+
+- Ringan: limit Wings pas, `cpu_burst` mati, swap bila belum ada.
+- Berat: XFS project quota per server, `xfs-store`, sync kuota tiap menit.
+- Cerdas: XFS langsung, `xfs-store` aktif, install baru, atau volume lama. Hanya server mati yang dimigrasi otomatis.
+- Kalau server jalan, restart Wings ditunda. Kalau disk kurang, obat berat dilewati dan obat ringan tetap aktif.
+- Ukuran XFS default 70% sisa disk, minimal 10 GB, cadangan 2 GB. Atur dengan `GD_XFS_SIZE`.
+- Matikan dengan `GARUDADECK_HARDEN=0`.
+
+Cek log: `tail -f /var/log/pterodactyl/quota-sync.log`.
+
 ## 4. Buka panel
 
 Refresh browser. Login berfoto Garuda Deck dan bernama **Garuda Deck**, watermark **Garuda Deck by verlangid from Indonesia**.
@@ -75,4 +88,5 @@ Atau pilih menu nomor 6. Uninstall adalah kebalikan realtime dari install: hapus
 
 - `.env`, storage, dan database panel tujuan dipertahankan, kecuali nama panel diset ke Garuda Deck.
 - Backup tersimpan aman, rollback tersedia.
+- Backup hardening ada di `/root/pterodactyl-hardening-backups`.
 - Tanpa token, paket dari GHCR public.

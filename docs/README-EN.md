@@ -69,6 +69,18 @@ GARUDADECK_LANG=en bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid
 GARUDADECK_LANG=id bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
 ```
 
+Disable automatic hardening:
+
+```bash
+GARUDADECK_HARDEN=0 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
+```
+
+Set the XFS image size:
+
+```bash
+GD_XFS_SIZE=100G bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudadeck-theme/main/install.sh) install
+```
+
 Quiet output:
 
 ```bash
@@ -83,6 +95,7 @@ QUIET=1 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudade
 4. Install full Garuda Deck 1.15.2 panel, no manual build.
 5. Set Garuda Deck name, title, description, photo, website icons, migrate, clear cache, fix permissions.
 6. Final verify: Garuda Deck name, photo, website icons, title, description, login watermark, client watermark, admin watermark.
+7. Automatic hardening: exact Wings limits, swap, XFS project quota per server, quota sync every minute. Fresh install mounts XFS directly. Old volumes migrate only stopped servers. If servers are running, the Wings restart is postponed. If disk is too small, heavy is skipped and light stays active.
 
 ## What is kept
 
@@ -92,7 +105,7 @@ QUIET=1 bash <(curl -fsSL https://raw.githubusercontent.com/Verlangid11/garudade
 
 ## Preview
 
-Realtime screenshots from target VPS after 6 stage pass:
+Realtime screenshots from target VPS after 7 stage pass:
 
 ![login](../preview/panel/01-login.png)
 ![dashboard](../preview/panel/02-dashboard.png)
@@ -125,19 +138,20 @@ Realtime screenshots from target VPS after 6 stage pass:
 ![settings](../preview/server/settings.png)
 ![activity](../preview/server/activity.png)
 
-More guides in [docs/](.): [INSTALL-EN.md](docs/INSTALL-EN.md), [INSTALL-ID.md](docs/INSTALL-ID.md), [COMPATIBILITY.md](docs/COMPATIBILITY.md), [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
+More guides in [docs/](.): [INSTALL-EN.md](INSTALL-EN.md), [INSTALL-ID.md](INSTALL-ID.md), [COMPATIBILITY.md](COMPATIBILITY.md), [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ## Requirements
 
 - Ubuntu 20.04, 22.04, 24.04 or Debian 11, 12 by default. Smart mode warns but continues on other Linux when panel and PHP pass.
 - PHP 8.2 or 8.3 with `pdo_mysql`.
 - Panel 1.11 to 1.15.
-- Root or sudo, at least 300 MB free disk.
+- Root or sudo, at least 300 MB free disk for the theme.
+- Hardening needs about 12 GB free for a 10 GB XFS image plus 2 GB headroom, more when old servers exist. Extra tools are installed automatically.
 - Node and yarn are not needed on target VPS.
 
 ## Backup, rollback, and uninstall
 
-Backup is stored automatically before install. Manual rollback from menu number 4. Disable auto rollback with `AUTO_ROLLBACK=0`. Rollback restores an old backup snapshot of code plus database. Uninstall from menu number 6 is the realtime reverse of install: it deletes all Garuda Deck builds, installs official vanilla Pterodactyl 1.15.2 files, drops Garuda tables and migrations, no Garuda photo, no watermark, no announcement, no custom domain, keeps server and user data, and makes a safety backup first.
+Backup is stored automatically before install. Manual rollback from menu number 4. Disable auto rollback with `AUTO_ROLLBACK=0`. Rollback restores an old backup snapshot of code plus database. Uninstall from menu number 6 is the realtime reverse of install: it deletes all Garuda Deck builds, installs official vanilla Pterodactyl 1.15.2 files, drops Garuda tables and migrations, no Garuda photo, no watermark, no announcement, no custom domain, keeps server and user data, and makes a safety backup first. Hardening backup is stored at `/root/pterodactyl-hardening-backups`. Disable automatic hardening with `GARUDADECK_HARDEN=0` before install or reinstall.
 
 ## Brand
 

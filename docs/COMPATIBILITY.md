@@ -32,6 +32,26 @@ EN: other or unknown Linux gets a warning, not a hard abort. Install continues w
 
 ID: Linux lain atau tidak dikenal hanya peringatan, bukan batal keras. Install lanjut selama file panel, versi panel, versi PHP, `pdo_mysql`, `.env`, vendor, dan disk semua lolos. Ini menjaga dukungan luas untuk semua jenis VPS dan keluarga OS kompatibel.
 
+## Hardening
+
+EN:
+
+- Hardening runs automatically after install and reinstall.
+- Light needs Wings and swap support, no special kernel feature.
+- Heavy needs XFS, loop device, and project quota. The installer installs `xfsprogs`, `rsync`, `cron`, and `mariadb-client` when missing.
+- LXC, OpenVZ, or restricted containers may block loop or XFS. Heavy is skipped with a warning and light stays active.
+- XFS image defaults to 70% of free disk, minimum 10 GB, with 2 GB headroom. Old server data plus 2 GB must fit, otherwise heavy is skipped.
+- Only stopped servers migrate automatically. Running servers are never stopped or migrated by force.
+
+ID:
+
+- Hardening jalan otomatis setelah install dan reinstall.
+- Ringan butuh Wings dan swap, tanpa fitur kernel khusus.
+- Berat butuh XFS, loop device, dan project quota. Installer memasang `xfsprogs`, `rsync`, `cron`, dan `mariadb-client` bila belum ada.
+- LXC, OpenVZ, atau container terbatas bisa memblokir loop atau XFS. Obat berat dilewati dengan peringatan dan obat ringan tetap aktif.
+- Image XFS default 70% sisa disk, minimal 10 GB, cadangan 2 GB. Data server lama plus 2 GB harus muat, kalau tidak obat berat dilewati.
+- Hanya server mati yang dimigrasi otomatis. Server yang jalan tidak pernah di-stop atau dimigrasi paksa.
+
 ## Panel search
 
 EN: default `/var/www/pterodactyl`, then common paths, then automatic up to 4 level search under `/var/www`, `/srv`, `/opt`, `/home`.
