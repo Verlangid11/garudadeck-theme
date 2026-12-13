@@ -84,6 +84,7 @@ menu() {
     say "$C_BLUE" "  [1] Install theme"
     say "$C_BLUE" "  [7] Update"
     say "$C_BLUE" "  [8] Reinstall"
+    say "$C_GREEN" "  [9] Harden node (anti leak)"
     say "$C_GREY" "  [2] Check system"
     say "$C_VIOLET" "  [3] Backup"
     say "$C_PURPLE" "  [4] Rollback"
@@ -94,6 +95,7 @@ menu() {
     say "$C_BLUE" "  [1] Install theme"
     say "$C_BLUE" "  [7] Update"
     say "$C_BLUE" "  [8] Reinstall"
+    say "$C_GREEN" "  [9] Hardening node (anti bocor)"
     say "$C_GREY" "  [2] Cek sistem"
     say "$C_VIOLET" "  [3] Backup"
     say "$C_PURPLE" "  [4] Rollback"
@@ -104,9 +106,9 @@ menu() {
   say "$C_DARK" "  ─────────────────────────────"
   printf "%b" "$C_GREY"
   if [ -t 0 ]; then
-    read -r -p "  garudadeck@panel:~\$ run [0-8] (default 1): " PICK
+    read -r -p "  garudadeck@panel:~\$ run [0-9] (default 1): " PICK
   elif [ -c /dev/tty ] 2>/dev/null && [ -t 1 ]; then
-    read -r -p "  garudadeck@panel:~\$ run [0-8] (default 1): " PICK < /dev/tty
+    read -r -p "  garudadeck@panel:~\$ run [0-9] (default 1): " PICK < /dev/tty
   else
     PICK="1"
   fi
@@ -114,7 +116,7 @@ menu() {
   PICK="${PICK:-1}"
   case "$PICK" in
     1) ACTION="install" ;; 2) ACTION="check" ;; 3) ACTION="backup" ;; 4) ACTION="rollback" ;; 6) ACTION="uninstall" ;;
-    7) ACTION="update" ;; 8) ACTION="reinstall" ;;
+    7) ACTION="update" ;; 8) ACTION="reinstall" ;; 9) ACTION="harden" ;;
     0) lang_menu; menu; return 0 ;;
     5) say "$C_GREEN" "  $(T "Sampai jumpa." "Bye.")"; exit 0 ;;
     *) ACTION="install" ;;
@@ -142,7 +144,7 @@ TAG="${GARUDADECK_TAG:-latest}"
 PANEL_DIR="${PANEL_DIR:-/var/www/pterodactyl}"
 ACTION=""
 if [ $# -gt 0 ]; then
-  case "${1:-}" in install|check|backup|rollback|uninstall|update|reinstall) ACTION="$1"; shift || true ;; *) ACTION="" ;; esac
+  case "${1:-}" in install|check|backup|rollback|uninstall|update|reinstall|harden) ACTION="$1"; shift || true ;; *) ACTION="" ;; esac
 fi
 if [ -z "$GD_LANG" ]; then
   if [ -n "$ACTION" ]; then
@@ -167,7 +169,7 @@ if [ -z "$ACTION" ]; then
     ACTION="install"
   fi
 fi
-case "$ACTION" in install|check|backup|rollback|uninstall|update|reinstall) ;; *) ACTION="install" ;; esac
+case "$ACTION" in install|check|backup|rollback|uninstall|update|reinstall|harden) ;; *) ACTION="install" ;; esac
 if [ "$ACTION" = "install" ]; then
   if [ -t 0 ]; then
     confirm "Lanjut install GarudaDeck" "Continue GarudaDeck install" || { say "$C_GREY" "  $(T "Dibatalkan." "Cancelled.")"; exit 0; }
@@ -223,7 +225,7 @@ auto_update_tools() {
     command -v curl >/dev/null 2>&1 || apt-get install -y -qq curl >/dev/null 2>&1 || true
     command -v tar >/dev/null 2>&1 || apt-get install -y -qq tar >/dev/null 2>&1 || true
   fi
-  if ! command -v composer >/dev/null 2>&1; then
+  if [ "${ACTION:-}" != "harden" ] && ! command -v composer >/dev/null 2>&1; then
     if [ -f "$PANEL_DIR/vendor/autoload.php" ]; then
       log "$(T "Composer dilewati, vendor sudah ada." "Composer skipped, vendor present.")"
     else
@@ -248,7 +250,7 @@ if ! find_panel "$PANEL_DIR" >/dev/null 2>&1; then
   done
   if [ -n "$FOUND" ]; then
     PANEL_DIR="$FOUND"
-  else
+  elif [ "$ACTION" != "harden" ]; then
     fail "$(T "Panel tidak ketemu." "Panel not found.")"
   fi
 fi
