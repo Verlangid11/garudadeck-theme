@@ -6,6 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/panel-1.15.2-c8102e?style=for-the-badge" alt="panel">
+  <img src="https://img.shields.io/badge/release-v1.15.2--fix4-35c26e?style=for-the-badge" alt="release">
   <img src="https://img.shields.io/badge/ubuntu-20.04_22.04_24.04-141414?style=for-the-badge" alt="ubuntu">
   <img src="https://img.shields.io/badge/debian-11_12-141414?style=for-the-badge" alt="debian">
   <img src="https://img.shields.io/badge/php-8.2_8.3-d4a017?style=for-the-badge" alt="php">
@@ -13,11 +14,11 @@
   <img src="https://img.shields.io/badge/install-1_command-35c26e?style=for-the-badge" alt="install">
 </p>
 
-<p align="center"><b>Garuda Deck panel 1.15.2 installer. Smart, fast, bilingual English and Indonesia.</b></p>
+<p align="center"><b>Garuda Deck panel 1.15.2 installer, release v1.15.2-fix4. Smart, fast, bilingual English and Indonesia.</b></p>
 
 > English is first for global users. Indonesian docs follow in [README-ID.md](README-ID.md).
 
-GarudaDeck installs a full **Garuda Deck 1.15.2** panel. Installer name stays **GarudaDeck**, MIT license.
+GarudaDeck installs a full **Garuda Deck 1.15.2** panel. Installer release **v1.15.2-fix4**, name stays **GarudaDeck**, MIT license.
 
 Final result: photo login with Garuda Deck image, name **Garuda Deck** everywhere, website photo and icons replaced with Garuda Deck logo, title **Garuda Deck | Game Server & Application Hosting**, description **Garuda Deck, panel hosting server game dan aplikasi by verlangid from Indonesia**, watermark **Garuda Deck by verlangid from Indonesia** on login, client, server, and admin sides.
 
@@ -115,6 +116,7 @@ Realtime screenshots from target VPS after 7 stage pass:
 ![activity](../preview/panel/06-activity.png)
 ![admin overview](../preview/panel/07-admin-overview.png)
 ![admin settings](../preview/panel/08-admin-settings.png)
+![admin advanced](../preview/panel/09-admin-manage-settings.png)
 ![admin users](../preview/panel/10-admin-users.png)
 ![admin servers](../preview/panel/11-admin-servers.png)
 ![admin nodes](../preview/panel/12-admin-nodes.png)
@@ -129,6 +131,8 @@ Realtime screenshots from target VPS after 7 stage pass:
 ![files](../preview/server/files.png)
 ![file json](../preview/server/file-json.png)
 ![file sql](../preview/server/file-sql.png)
+![file md](../preview/server/file-md.png)
+![file properties](../preview/server/file-properties.png)
 ![databases](../preview/server/databases.png)
 ![startup egg](../preview/server/startup-egg.png)
 ![network](../preview/server/network.png)
@@ -136,6 +140,7 @@ Realtime screenshots from target VPS after 7 stage pass:
 ![schedules](../preview/server/schedules.png)
 ![users](../preview/server/users.png)
 ![settings](../preview/server/settings.png)
+![domain](../preview/server/domain.png)
 ![activity](../preview/server/activity.png)
 
 More guides in [docs/](.): [INSTALL-EN.md](INSTALL-EN.md), [INSTALL-ID.md](INSTALL-ID.md), [COMPATIBILITY.md](COMPATIBILITY.md), [TROUBLESHOOTING.md](TROUBLESHOOTING.md).

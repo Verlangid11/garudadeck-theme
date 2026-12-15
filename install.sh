@@ -42,7 +42,7 @@ banner() {
   say "$C_BLUE" " | |_| | (_| | |  | |_| | (_| | (_| | |_| |  __/ (__|   <"
   say "$C_GREY" "  \\____|\\__,_|_|   \\__,_|\\__,_|\\__,_|____/ \\___|\\___|_|\\_\\"
   say "$C_PURPLE" "  Theme Pterodactyl GarudaDeck"
-  say "$C_GREY" "  by verlangid from Indonesia | v1.15.2 | MIT"
+  say "$C_GREY" "  by verlangid from Indonesia | v1.15.2-fix4 | MIT"
   echo ""
 }
 lang_menu() {

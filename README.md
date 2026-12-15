@@ -6,6 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/panel-1.15.2-c8102e?style=for-the-badge" alt="panel">
+  <img src="https://img.shields.io/badge/release-v1.15.2--fix4-35c26e?style=for-the-badge" alt="release">
   <img src="https://img.shields.io/badge/ubuntu-20.04_22.04_24.04-141414?style=for-the-badge" alt="ubuntu">
   <img src="https://img.shields.io/badge/debian-11_12-141414?style=for-the-badge" alt="debian">
   <img src="https://img.shields.io/badge/php-8.2_8.3-d4a017?style=for-the-badge" alt="php">
@@ -13,12 +14,12 @@
   <img src="https://img.shields.io/badge/install-1_command-35c26e?style=for-the-badge" alt="install">
 </p>
 
-<p align="center"><b>Smart fast Garuda Deck 1.15.2 installer. Bilingual: English and Indonesia.</b></p>
+<p align="center"><b>Smart fast Garuda Deck 1.15.2 installer, release v1.15.2-fix4. Bilingual: English and Indonesia.</b></p>
 
 English: full guide in [docs/README-EN.md](docs/README-EN.md).
 Indonesia: panduan penuh di [docs/README-ID.md](docs/README-ID.md).
 
-One command installs full **Garuda Deck 1.15.2** panel. Installer name stays **GarudaDeck**, MIT license.
+One command installs full **Garuda Deck 1.15.2** panel. Installer release **v1.15.2-fix4**, name stays **GarudaDeck**, MIT license.
 
 Result: photo login with Garuda Deck image, name **Garuda Deck** everywhere, website photo and icons replaced with Garuda Deck logo, title **Garuda Deck | Game Server & Application Hosting**, description **Garuda Deck, panel hosting server game dan aplikasi by verlangid from Indonesia**. Watermark on every side: **Garuda Deck by verlangid from Indonesia**, covering login, client, server, and admin.
 
@@ -89,7 +90,7 @@ Private repo keeps full build, payload, and release pipeline. Public repo never 
 |---|---|---|
 | ![domain](preview/server/domain.png) | ![json](preview/server/file-json.png) | ![databases](preview/server/databases.png) |
 
-Full sets: [preview/panel/ 17 shots: login, dashboard, account, api, ssh, activity, admin](preview/panel/), [preview/server/ 15 shots: console, files, editors json md sql, databases, schedules, users, backups, network, settings, startup, activity, domain](preview/server/). All screenshots captured realtime from live Garuda Deck 1.15.2 at panel.jur.us.ci.
+Full sets: [preview/panel/ 17 shots: login, dashboard, account, api, ssh, activity, admin](preview/panel/), [preview/server/ 15 shots: console, files, editors json md sql properties, databases, schedules, users, backups, network, settings, startup, activity, domain](preview/server/). All screenshots captured realtime from live Garuda Deck 1.15.2 at client.timpapanel.web.id.
 
 ## Requirements / Syarat
 

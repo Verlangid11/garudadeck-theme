@@ -6,6 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/panel-1.15.2-c8102e?style=for-the-badge" alt="panel">
+  <img src="https://img.shields.io/badge/release-v1.15.2--fix4-35c26e?style=for-the-badge" alt="release">
   <img src="https://img.shields.io/badge/ubuntu-20.04_22.04_24.04-141414?style=for-the-badge" alt="ubuntu">
   <img src="https://img.shields.io/badge/debian-11_12-141414?style=for-the-badge" alt="debian">
   <img src="https://img.shields.io/badge/php-8.2_8.3-d4a017?style=for-the-badge" alt="php">
@@ -13,9 +14,9 @@
   <img src="https://img.shields.io/badge/install-1_perintah-35c26e?style=for-the-badge" alt="install">
 </p>
 
-<p align="center"><b>Installer panel Garuda Deck 1.15.2. Cerdas, cepat, bilingual Indonesia dan English.</b></p>
+<p align="center"><b>Installer panel Garuda Deck 1.15.2, release v1.15.2-fix4. Cerdas, cepat, bilingual Indonesia dan English.</b></p>
 
-GarudaDeck memasang panel **Garuda Deck 1.15.2** penuh. Nama installer tetap **GarudaDeck**, lisensi MIT.
+GarudaDeck memasang panel **Garuda Deck 1.15.2** penuh. Rilis installer **v1.15.2-fix4**, nama installer tetap **GarudaDeck**, lisensi MIT.
 
 Hasil akhir: login berfoto Garuda Deck, nama **Garuda Deck** di semua sisi, foto dan ikon website diganti logo Garuda Deck, judul **Garuda Deck | Game Server & Application Hosting**, deskripsi **Garuda Deck, panel hosting server game dan aplikasi by verlangid from Indonesia**, watermark **Garuda Deck by verlangid from Indonesia** di login, client, server, dan admin.
 
@@ -113,6 +114,7 @@ Screenshot realtime dari VPS tujuan setelah 7 tahap lolos:
 ![activity](../preview/panel/06-activity.png)
 ![admin overview](../preview/panel/07-admin-overview.png)
 ![admin settings](../preview/panel/08-admin-settings.png)
+![admin advanced](../preview/panel/09-admin-manage-settings.png)
 ![admin users](../preview/panel/10-admin-users.png)
 ![admin servers](../preview/panel/11-admin-servers.png)
 ![admin nodes](../preview/panel/12-admin-nodes.png)
@@ -127,6 +129,8 @@ Screenshot realtime dari VPS tujuan setelah 7 tahap lolos:
 ![files](../preview/server/files.png)
 ![file json](../preview/server/file-json.png)
 ![file sql](../preview/server/file-sql.png)
+![file md](../preview/server/file-md.png)
+![file properties](../preview/server/file-properties.png)
 ![databases](../preview/server/databases.png)
 ![startup egg](../preview/server/startup-egg.png)
 ![network](../preview/server/network.png)
@@ -134,6 +138,7 @@ Screenshot realtime dari VPS tujuan setelah 7 tahap lolos:
 ![schedules](../preview/server/schedules.png)
 ![users](../preview/server/users.png)
 ![settings](../preview/server/settings.png)
+![domain](../preview/server/domain.png)
 ![activity](../preview/server/activity.png)
 
 Panduan lain di [docs/](.): [INSTALL-ID.md](INSTALL-ID.md), [INSTALL-EN.md](INSTALL-EN.md), [COMPATIBILITY.md](COMPATIBILITY.md), [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
